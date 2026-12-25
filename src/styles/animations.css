@@ -1,0 +1,107 @@
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.scene-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.explosion-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #2d1b5e 0%, #0b0620 70%);
+  overflow: hidden;
+}
+
+.explosion-scene__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 213, 79, 0.4), transparent 40%),
+    radial-gradient(circle at 30% 40%, rgba(255, 107, 157, 0.4), transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(179, 136, 255, 0.4), transparent 45%);
+  filter: blur(10px);
+  animation: explodeBg 2.6s ease-out forwards;
+}
+
+.explosion-scene__title {
+  position: relative;
+  z-index: 5;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 4rem);
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255, 213, 79, 0.8);
+  font-weight: 800;
+}
+
+@keyframes explodeBg {
+  from { transform: scale(0.6); opacity: 0.4; }
+  to { transform: scale(1.4); opacity: 1; }
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.icon-btn:active { transform: scale(0.9); }
+.icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.app__controls {
+  position: fixed;
+  top: calc(12px + var(--safe-top));
+  right: calc(12px + var(--safe-right));
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+
+.app__player {
+  position: fixed;
+  bottom: calc(12px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: min(92vw, 420px);
+}
+
+@media (max-width: 480px) {
+  .app__controls { top: calc(8px + var(--safe-top)); right: calc(8px + var(--safe-right)); gap: 6px; }
+  .icon-btn { width: 40px; height: 40px; }
+}
+
+@media (max-width: 768px) {
+  html, body, #root { height: 100dvh; }
+  .app { height: 100dvh; }
+  .app__player {
+    bottom: calc(8px + var(--safe-bottom));
+    width: min(94vw, 420px);
+  }
+  .app__controls {
+    top: calc(6px + var(--safe-top));
+    right: calc(6px + var(--safe-right));
+    gap: 6px;
+  }
+  .icon-btn { width: 40px; height: 40px; }
+  .cakescene__skip,
+  .celebration__skip {
+    bottom: calc(72px + var(--safe-bottom));
+  }
+}

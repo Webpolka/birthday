@@ -1,0 +1,59 @@
+.message {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(160deg, #ffe0ec 0%, #e8d9ff 50%, #d6ecff 100%);
+}
+
+.message__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 107, 157, 0.2), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(179, 136, 255, 0.2), transparent 50%);
+  filter: blur(10px);
+}
+
+.message__card {
+  position: relative;
+  z-index: 3;
+  max-width: 720px;
+  width: 100%;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.message__p {
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  line-height: 1.7;
+  color: #2d1b5e;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.message__p:last-child { margin-bottom: 0; }
+
+.message__continue {
+  margin-top: 24px;
+  align-self: flex-end;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff6b9d, #b388ff);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease;
+}
+.message__continue:active { transform: scale(0.95); }
