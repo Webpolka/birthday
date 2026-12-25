@@ -102,3 +102,14 @@
   90% { opacity: 0.75; }
   to { transform: translateY(-110vh); opacity: 0; }
 }
+
+@media (max-width: 768px) {
+  .intro {
+    align-items: flex-start;
+    overflow: hidden;
+    padding-top: calc(16px + var(--safe-top));
+  }
+  .intro__content {
+    padding-top: 16px;
+  }
+}

@@ -254,6 +254,10 @@
 }
 
 @media (max-width: 768px) {
+  .dec25 {
+    align-items: flex-start;
+    padding-top: calc(8px + var(--safe-top));
+  }
   .dec25__content {
     width: min(94vw, 760px);
   }

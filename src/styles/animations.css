@@ -88,8 +88,8 @@
 }
 
 @media (max-width: 768px) {
-  html, body, #root { height: 100dvh; }
-  .app { height: 100dvh; }
+  html, body, #root { height: 100vh; height: 100dvh; }
+  .app { height: 100vh; height: 100dvh; }
   .app__player {
     bottom: calc(8px + var(--safe-bottom));
     width: min(94vw, 420px);

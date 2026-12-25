@@ -63,3 +63,9 @@
   z-index: 5;
   backdrop-filter: blur(8px);
 }
+@media (max-width: 768px) {
+  .celebration__text {
+    justify-content: flex-start;
+    padding-top: calc(24px + var(--safe-top));
+  }
+}

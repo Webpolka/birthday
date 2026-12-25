@@ -65,3 +65,11 @@
   z-index: 5;
   backdrop-filter: blur(8px);
 }
+@media (max-width: 768px) {
+  .cakescene {
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: calc(16px + var(--safe-top)) 16px calc(72px + var(--safe-bottom));
+    gap: 24px;
+  }
+}

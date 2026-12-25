@@ -122,8 +122,12 @@
 }
 
 @media (max-width: 768px) {
+  .finale {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
   .finale__content {
-    padding: 16px 16px 80px;
+    padding: calc(16px + var(--safe-top)) 16px 80px;
     gap: 16px;
   }
   .finale__wish { font-size: clamp(1.5rem, 7vw, 2.2rem); }
