@@ -105,11 +105,14 @@
 
 @media (max-width: 768px) {
   .intro {
-    align-items: flex-start;
-    overflow: hidden;
-    padding-top: calc(16px + var(--safe-top));
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
   }
   .intro__content {
-    padding-top: 16px;
+    margin-top: auto;
+    margin-bottom: auto;
   }
 }
